@@ -1,0 +1,38 @@
+<!-- blog/templates/blog/index.html -->
+{% extends "base.html" %}
+
+{% block page_title %}
+    <h2 class="page-heading">Latest posts</h2>
+{% endblock page_title %}
+
+{% block page_content %}
+    {% block posts %}
+        {% if posts %}
+        <ul class="post-list">
+            {% for post in posts %}
+            <li class="post-card">
+                <h3 class="post-card__title">
+                    <a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a>
+                </h3>
+                <p class="post-meta">
+                    <time datetime="{{ post.create_on|date:'Y-m-d' }}">{{ post.create_on.date }}</time>
+                    {% if post.Categories.all %}
+                    <span aria-hidden="true">·</span>
+                    <span class="visually-hidden">Categories:</span>
+                    <span class="post-meta__cats">
+                        {% for category in post.Categories.all %}
+                        <a class="tag" href="{% url 'blog_category' category.name %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </span>
+                    {% endif %}
+                </p>
+                <p class="post-card__excerpt">{{ post.body|slice:":400" }}&hellip;</p>
+                <a class="read-more" href="{% url 'blog_detail' post.pk %}">Read the full post<span class="visually-hidden"> — {{ post.title }}</span></a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-note">No posts yet. Check back soon.</p>
+        {% endif %}
+    {% endblock posts %}
+{% endblock page_content %}

@@ -1,0 +1,19 @@
+<!-- blog/templates/blog/category.html -->
+
+{% extends "blog/index.html" %}
+
+{% block title %}{{ category }} — Field Notes{% endblock %}
+
+{% block page_title %}
+<h2 class="page-heading">
+    Posts tagged <span class="visually-hidden">with category </span>&ldquo;{{ category }}&rdquo;
+</h2>
+{% endblock page_title %}
+
+{% block posts %}
+{% if posts %}
+    {{ block.super }}
+{% else %}
+    <p class="empty-note">No posts are tagged &ldquo;{{ category }}&rdquo; yet.</p>
+{% endif %}
+{% endblock posts %}

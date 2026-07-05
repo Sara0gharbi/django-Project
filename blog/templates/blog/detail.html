@@ -1,0 +1,70 @@
+<!-- blog/templates/blog/detail.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Field Notes{% endblock %}
+
+{% block page_title %}
+    <h2 class="post-detail__title">{{ post.title }}</h2>
+{% endblock page_title %}
+
+{% block page_content %}
+    <p class="post-meta">
+        <time datetime="{{ post.create_on|date:'Y-m-d' }}">{{ post.create_on.date }}</time>
+        {% if post.Categories.all %}
+        <span aria-hidden="true">·</span>
+        <span class="visually-hidden">Categories:</span>
+        <span class="post-meta__cats">
+            {% for category in post.Categories.all %}
+            <a class="tag" href="{% url 'blog_category' category.name %}">{{ category.name }}</a>
+            {% endfor %}
+        </span>
+        {% endif %}
+    </p>
+
+    <div class="post-detail__body">
+        {{ post.body|linebreaks }}
+    </div>
+
+    <section class="comment-form" aria-labelledby="comment-form-heading">
+        <h2 id="comment-form-heading">Leave a comment</h2>
+        <p class="comment-form__hint">Share your thoughts on this post.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="field">
+                <label for="{{ form.author.id_for_label }}">{{ form.author.label }}</label>
+                {{ form.author }}
+                {% if form.author.errors %}
+                <p class="empty-note" role="alert">{{ form.author.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            <div class="field">
+                <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+                {{ form.body }}
+                {% if form.body.errors %}
+                <p class="empty-note" role="alert">{{ form.body.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn">Post comment</button>
+        </form>
+    </section>
+
+    <section class="comments" aria-labelledby="comments-heading">
+        <h2 id="comments-heading" class="comments__count">
+            {{ comments|length }} comment{{ comments|length|pluralize }}
+        </h2>
+
+        {% if comments %}
+        <ul class="comment-list">
+            {% for comment in comments %}
+            <li class="comment">
+                <span class="comment__author">{{ comment.author }}</span>
+                <time class="comment__date" datetime="{{ comment.create_on|date:'Y-m-d' }}">{{ comment.create_on.date }}</time>
+                <p>{{ comment.body|linebreaks }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-note">No comments yet — be the first to share your thoughts.</p>
+        {% endif %}
+    </section>
+{% endblock page_content %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Field Notes — a personal blog{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="wrap">
+
+    <header class="masthead">
+        <p class="masthead__tagline">a personal blog</p>
+        <h1 class="masthead__title"><a href="{% url 'blog_index' %}">Field Notes</a></h1>
+
+        <nav class="site-nav" aria-label="Primary">
+            <a href="{% url 'blog_index' %}"{% if request.resolver_match.url_name == 'blog_index' %} aria-current="page"{% endif %}>Home</a>
+        </nav>
+
+        {% if all_categories %}
+        <nav class="category-bar" aria-label="Browse posts by category">
+            <span class="category-bar__label" id="category-bar-label">Browse by category</span>
+            <ul class="tag-list" aria-labelledby="category-bar-label">
+                {% for cat in all_categories %}
+                <li>
+                    <a class="tag" href="{% url 'blog_category' cat.name %}"
+                       {% if category == cat.name %}aria-current="page"{% endif %}>{{ cat.name }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main id="main-content">
+        {% block page_title %}{% endblock %}
+        {% block page_content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        Built with care using Django
+    </footer>
+
+</div>
+
+</body>
+</html>
